@@ -1,12 +1,13 @@
 # Planted findings: cw-test-python
 
-55 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+75 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 9 |
 | SCA | 5 |
 | CBOM | 14 |
+| AI-BOM | 20 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -53,6 +54,31 @@
 | cbom-13 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-14 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | text-embedding-3-small | `qa-fixtures/ai/ai_use.py:18` |
+| aibom-02 | Model | gpt-4o-mini | `qa-fixtures/ai/ai_use.py:19` |
+| aibom-03 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/ai_use.py:23` |
+| aibom-04 | Model | gpt-4.1 | `qa-fixtures/ai/ai_use.py:27` |
+| aibom-05 | Model | llama3.1:8b | `qa-fixtures/ai/ai_use.py:31` |
+| aibom-06 | Model | distilbert/distilbert-base-uncased-finetuned-sst-2-english | `qa-fixtures/ai/ai_use.py:35` |
+| aibom-07 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-08 | AI service | Anthropic API | `qa-fixtures/ai/ai_use.py:5` |
+| aibom-09 | AI service | OpenAI API | `qa-fixtures/ai/ai_use.py:7` |
+| aibom-10 | AI service | Ollama | `qa-fixtures/ai/ai_use.py:8` |
+| aibom-11 | AI service | Mistral AI API | `qa-fixtures/ai/ai_use.py:43` |
+| aibom-12 | Library | anthropic 0.72.0 | `qa-fixtures/ai/ai_use.py:5` |
+| aibom-13 | Library | datasets 4.4.1 | `qa-fixtures/ai/ai_use.py:6` |
+| aibom-14 | Library | langchain-openai 1.0.2 | `qa-fixtures/ai/ai_use.py:7` |
+| aibom-15 | Library | ollama 0.6.0 | `qa-fixtures/ai/ai_use.py:8` |
+| aibom-16 | Library | openai 2.7.1 | `qa-fixtures/ai/ai_use.py:9` |
+| aibom-17 | Library | transformers 4.57.1 | `qa-fixtures/ai/ai_use.py:10` |
+| aibom-18 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-19 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+| aibom-20 | Dataset | stanfordnlp/imdb | `qa-fixtures/ai/ai_use.py:39` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -96,6 +122,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `qa-fixtures/sast/app.py:48`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/ai_use.py:12`: Model name in a comment (not AI)
+- `qa-fixtures/ai/ai_use.py:13`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 

@@ -1,0 +1,6 @@
+anthropic==0.72.0
+datasets==4.4.1
+langchain-openai==1.0.2
+ollama==0.6.0
+openai==2.7.1
+transformers==4.57.1
